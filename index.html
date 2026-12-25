@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>资源仓库</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#0a0a0a;
+  --card:#171717;
+  --card2:#1d1d1d;
+  --line:rgba(255,255,255,.08);
+  --txt:#f2eef7;
+  --sub:#b9aecf;
+  --dim:#8a819e;
+  --orange:#ff7a1a;
+  --orange2:#ffb347;
+}
+html,body{min-height:100%}
+body{
+  font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--bg);
+  color:var(--txt);
+  max-width:480px;
+  margin:0 auto;
+}
+/* ===== 顶部暖色头部 ===== */
+.hero{
+  position:relative;
+  padding:46px 24px 40px;
+  background:
+    radial-gradient(120% 90% at 30% 0%, #a8542a 0%, #7c3a1c 45%, #5a2812 100%);
+  clip-path:polygon(0 0,100% 0,100% 86%,0 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(255,180,90,.12),rgba(0,0,0,.18));
+  clip-path:polygon(0 0,100% 0,100% 86%,0 100%);
+  pointer-events:none;
+}
+.logo-wrap{
+  position:relative;z-index:1;
+  width:104px;height:104px;margin:0 auto 18px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 6px rgba(255,255,255,.10),0 10px 28px rgba(0,0,0,.35);
+}
+.logo-wrap img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.brand{
+  position:relative;z-index:1;
+  text-align:center;
+  font-size:28px;font-weight:900;letter-spacing:.14em;
+  color:#fff;
+  text-shadow:0 2px 12px rgba(0,0,0,.35);
+}
+.slogan{
+  position:relative;z-index:1;
+  text-align:center;margin-top:12px;
+  font-size:14px;color:#e9ddf2;letter-spacing:.5px;
+}
+.tags{
+  position:relative;z-index:1;
+  display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap;
+}
+.tag{
+  font-size:13px;color:#f2e8e2;
+  padding:8px 18px;border-radius:999px;
+  background:rgba(0,0,0,.22);
+  border:1px solid rgba(255,255,255,.18);
+}
+/* ===== 主体 ===== */
+.main{padding:22px 18px 30px}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:20px 18px;
+  margin-bottom:20px;
+}
+.card-title{
+  display:flex;align-items:center;gap:9px;
+  font-size:16px;font-weight:700;margin-bottom:14px;
+}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--orange);box-shadow:0 0 8px var(--orange)}
+.notice p{
+  font-size:14.5px;line-height:1.9;color:#d8d2e2;
+}
+.hl{color:var(--orange2);font-weight:600}
+/* ===== 主按钮 ===== */
+.cta{
+  display:block;width:100%;
+  height:58px;border:none;border-radius:18px;
+  background:linear-gradient(135deg,#ffc25e 0%,#ff8a26 55%,#ff6a1a 100%);
+  color:#2a1600;font-size:18px;font-weight:800;letter-spacing:.12em;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 10px 26px rgba(255,110,20,.35),inset 0 1px 0 rgba(255,255,255,.35);
+  cursor:pointer;text-decoration:none;
+  margin-bottom:20px;
+}
+.cta:active{transform:scale(.98)}
+.cta .arrow{font-size:20px}
+/* ===== 地址 / 客服网格 ===== */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{
+  background:var(--card2);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:15px 14px;
+  display:flex;align-items:center;gap:12px;
+  text-decoration:none;color:var(--txt);
+}
+.item.placeholder{opacity:.75}
+.ico{
+  width:42px;height:42px;border-radius:13px;flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:700;color:#5a4630;overflow:hidden;
+  background:linear-gradient(135deg,#ffe6b8,#c9d6ff);
+}
+.ico-img{width:100%;height:100%;border-radius:13px;object-fit:cover;display:block}
+.item .txt{flex:1;min-width:0}
+.item .t1{font-size:15px;font-weight:600}
+.item .t2{font-size:12px;color:var(--dim);margin-top:4px}
+.grid .item .t2.go{color:#b9aecf}
+.note{
+  text-align:center;font-size:13px;color:var(--sub);
+  margin-top:14px;line-height:1.7;
+}
+/* ===== 底部声明 ===== */
+.footer{
+  text-align:center;padding:6px 24px 34px;
+  font-size:12.5px;color:#7c748f;line-height:1.9;
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 头部 ===== -->
+<header class="hero">
+  <div class="logo-wrap">
+    <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OMbZbzM7yoAOJtxkZPcclVvXnQA" alt="logo">
+  </div>
+  <div class="brand">资源仓库</div>
+  <div class="slogan">公开分享 · 生成分享码 · 别人打开就能下</div>
+  <div class="tags">
+    <span class="tag">认准正版</span>
+    <span class="tag">资源分享</span>
+    <span class="tag">稳定推荐</span>
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- ===== 站内公告 ===== -->
+  <section class="card notice">
+    <div class="card-title"><span class="dot"></span>站内公告</div>
+    <p>本站为开发者整理常用网盘资源与学习资料，提供统一的网盘跳转入口。<br><br>
+    微信、QQ 内打开可能被拦截，如遇白屏或提示 “已停止访问”，请点右上角选择<span class="hl">「在浏览器打开」</span>。如果已经打不开的情况下请使用<span class="hl">【爱加速】【VPN】</span></p>
+  </section>
+
+  <!-- ===== 备用访问地址 ===== -->
+  <section class="card">
+    <div class="card-title"><span class="dot"></span>网盘资源整合</div>
+    <div class="grid">
+      <a class="item" href="https://pan.quark.cn/s/4fbb12df976c" target="_blank" rel="noopener">
+        <div class="ico"><img class="ico-img" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Esl3bznCBoZvafx8D2PcBcLNnXc" alt="钓鱼大师"></div>
+        <div class="txt"><div class="t1">钓鱼大师</div><div class="t2 go">点击进入 →</div></div>
+      </a>
+      <a class="item" href="https://pan.quark.cn/s/3465ff8ac250" target="_blank" rel="noopener">
+        <div class="ico"><img class="ico-img" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZXxvbxXWzo8ge2x2TbGcdPs7ngf" alt="咸鱼大师"></div>
+        <div class="txt"><div class="t1">咸鱼大师</div><div class="t2 go">点击进入 →</div></div>
+      </a>
+      <a class="item" href="https://pan.quark.cn/s/d65fc07d1b49" target="_blank" rel="noopener">
+        <div class="ico"><img class="ico-img" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AAS1b1NyooHynKxaA8OcuVDnnvf" alt="猛鬼宿舍"></div>
+        <div class="txt"><div class="t1">猛鬼宿舍</div><div class="t2 go">点击进入 →</div></div>
+      </a>
+      <a class="item" href="https://pan.quark.cn/s/a9e72b1a20e9" target="_blank" rel="noopener">
+        <div class="ico"><img class="ico-img" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GW4qbhrREox8g1xD7rUcP4vfn5b" alt="我的世界"></div>
+        <div class="txt"><div class="t1">我的世界</div><div class="t2 go">点击进入 →</div></div>
+      </a>
+      <a class="item" href="https://pan.quark.cn/s/b741b76345f6" target="_blank" rel="noopener">
+        <div class="ico"><img class="ico-img" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OjLjb3ysBo1Ja3xDIobcUT0un6b" alt="地铁跑酷"></div>
+        <div class="txt"><div class="t1">地铁跑酷</div><div class="t2 go">点击进入 →</div></div>
+      </a>
+      <a class="item" href="https://pan.quark.cn/s/91d1d14e914a" target="_blank" rel="noopener">
+        <div class="ico"><img class="ico-img" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YdmZb9tn7osKUXxkBNtcEMA1n7d" alt="球球大作战"></div>
+        <div class="txt"><div class="t1">球球大作战</div><div class="t2 go">点击进入 →</div></div>
+      </a>
+      <a class="item" href="https://pan.quark.cn/s/2659ab56d9b0" target="_blank" rel="noopener">
+        <div class="ico"><img class="ico-img" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ObWIbDoTuouXGWxySi4cSmEHnCv" alt="贪吃蛇大作战"></div>
+        <div class="txt"><div class="t1">贪吃蛇大作战</div><div class="t2 go">点击进入 →</div></div>
+      </a>
+      <a class="item" href="https://pan.quark.cn/s/5def4eff5cc9" target="_blank" rel="noopener">
+        <div class="ico"><img class="ico-img" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/I6MSbvjIloadrbxV9bGcgXOxndf" alt="植物大战僵尸"></div>
+        <div class="txt"><div class="t1">植物大战僵尸</div><div class="t2 go">点击进入 →</div></div>
+      </a>
+      <a class="item" href="https://pan.quark.cn/s/0b702b9398bf" target="_blank" rel="noopener">
+        <div class="ico"><img class="ico-img" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SCg6b0EmAo8XWPxsj6hcHC4Mnxc" alt="汤姆猫跑酷"></div>
+        <div class="txt"><div class="t1">汤姆猫跑酷</div><div class="t2 go">点击进入 →</div></div>
+      </a>
+      <a class="item" href="https://pan.quark.cn/s/f835f5467038" target="_blank" rel="noopener">
+        <div class="ico"><img class="ico-img" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NPYEb1UWioA46pxxld5c1hlwned" alt="台球世界"></div>
+        <div class="txt"><div class="t1">台球世界</div><div class="t2 go">点击进入 →</div></div>
+      </a>
+      <a class="item" href="https://pan.quark.cn/s/117c6a0ca8a2" target="_blank" rel="noopener">
+        <div class="ico"><img class="ico-img" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Lzs5b62Cuo92oHxuRA4czCqunwg" alt="台球王者"></div>
+        <div class="txt"><div class="t1">台球王者</div><div class="t2 go">点击进入 →</div></div>
+      </a>
+      <div class="item placeholder">
+        <div class="ico">备</div>
+        <div class="txt"><div class="t1">备用地址 ⑩</div><div class="t2">待填写</div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  本站资源来源于网络，仅供个人技术交流学习，版权归原版权方所有。如有侵权，请联系本站，收到通知后将及时移除相关内容。
+</footer>
+
+<script>
+// 占位链接：未填写真实地址前不跳转，避免点了没反应
+function openLink(el){
+  var href = el.getAttribute("href");
+  if(!href || href === "#"){
+    alert("该地址尚未填写，请先在源码中替换为真实链接");
+    return false;
+  }
+  return true;
+}
+</script>
+</body>
+</html>
